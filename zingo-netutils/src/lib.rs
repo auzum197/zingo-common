@@ -258,7 +258,7 @@ impl GrpcIndexer {
         } else {
             endpoint
         };
-        let channel = endpoint.connect().await?;
+        let channel = endpoint.connect_lazy();
         let clear_net_client = CompactTxStreamerClient::new(channel);
 
         Ok(Self {
